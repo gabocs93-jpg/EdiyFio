@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Amor 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Estrellas */
+.star{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:blink 2s infinite alternate;
+}
+@keyframes blink{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+.container{
+    padding:20px;
+    max-width:900px;
+    margin:auto;
+}
+
+/* CARRUSEL */
+.carousel{
+    position:relative;
+    max-width:600px;
+    margin:30px auto;
+    overflow:hidden;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.5);
+}
+.slides{
+    display:flex;
+    transition: transform 0.6s ease-in-out;
+}
+.slides img{
+    width:100%;
+    flex-shrink:0;
+    border-radius:15px;
+}
+.indicators{
+    margin-top:10px;
+}
+.indicators span{
+    display:inline-block;
+    width:12px;
+    height:12px;
+    margin:5px;
+    background:#6b7280;
+    border-radius:50%;
+    cursor:pointer;
+    transition:0.3s;
+}
+.indicators .active{
+    background:#a78bfa;
+    transform:scale(1.2);
+}
+
+/* Botones */
+button{
+    padding:15px 25px;
+    font-size:1.1em;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+#si{
+    background:#7c3aed;
+    color:white;
+}
+#si:hover{
+    background:#a78bfa;
+}
+#no{
+    background:#374151;
+    color:white;
+    position:relative;
+}
+
+/* Contador */
+.contador-container{
+    margin-top:25px;
+}
+#contador{
+    font-size:1.3em;
+    font-weight:bold;
+    background: linear-gradient(90deg, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: latido 2s infinite;
+}
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+.linea-brillo{
+    width:60%;
+    height:3px;
+    margin:10px auto;
+    background:linear-gradient(90deg, transparent, #a78bfa, transparent);
+    animation: brillo 3s infinite;
+}
+@keyframes brillo{
+    0%{opacity:0.3;}
+    50%{opacity:1;}
+    100%{opacity:0.3;}
+}
+
+/* Corazones */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-100vh);opacity:0;}
+}
+
+/* ROSAS CAEN DESDE ARRIBA */
+.rose{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    pointer-events:none;
+    animation:caerRosa linear forwards;
+    z-index:1000;
+}
+@keyframes caerRosa{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0.9;
+    }
+}
+
+/* Pantalla final */
+#final{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(rgba(15,32,39,0.85), rgba(15,32,39,0.85)),
+        url(snoopy2.jpg);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+}
+#anillo{
+    font-size:60px;
+    animation:latidoAnillo 2.5s ease-in-out infinite;
+}
+@keyframes latidoAnillo{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="musica.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Feliz San Valentín, Mi Amor 💖</h1>
+<p>Desde el <strong>05-06-2025</strong> mi vida tiene nombre… y eres tú.</p>
+
+<div class="contador-container">
+    <div id="contador"></div>
+    <div class="linea-brillo"></div>
+</div>
+
+<img src="snoopy1.webp" style="width:140px;margin-top:15px;">
+
+<div class="carousel">
+    <div class="slides" id="slides">
+        <img src="foto1.jpeg">
+        <img src="foto2.jpeg">
+        <img src="foto3.jpeg">
+        <img src="foto4.jpeg">
+        <img src="foto5.jpeg">
+        <img src="foto6.jpeg">
+    </div>
+</div>
+
+<div class="indicators" id="indicators"></div>
+
+<h2>¿Quieres seguir siendo mi San Valentín todos los años?</h2>
+
+<button id="si" onclick="aceptar()">Sí 💕</button>
+<button id="no" onmouseover="escapar()">No 😅</button>
+
+</div>
+
+<div id="final">
+<h1>¡SÍ POR SIEMPRE! 💖</h1>
+<div id="anillo">💍</div>
+<p>05-06-2025 ♾️ Nuestro comienzo eterno</p>
+</div>
+
+<script>
+
+/* Música */
+function activarMusica(){
+    const musica = document.getElementById("musica");
+    if(musica.paused){
+        musica.volume = 0.8;
+        musica.play().catch(e => console.log(e));
+    }
+}
+document.addEventListener("click", function iniciarMusica(){
+    activarMusica();
+    document.removeEventListener("click", iniciarMusica);
+});
+
+/* Contador */
+const inicio = new Date(2025, 5, 5, 0, 0, 0);
+function actualizarContador() {
+    const ahora = new Date();
+    const diferencia = ahora - inicio;
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferencia / 1000) % 60);
+
+    document.getElementById("contador").innerHTML =
+        "💕 " + dias + " días, " +
+        horas + " horas, " +
+        minutos + " minutos y " +
+        segundos + " segundos juntos… y sigue creciendo ♾️";
+}
+setInterval(actualizarContador, 1000);
+actualizarContador();
+
+/* Carrusel */
+const slides = document.getElementById("slides");
+const indicators = document.getElementById("indicators");
+const totalSlides = slides.children.length;
+let index = 0;
+
+for(let i=0;i<totalSlides;i++){
+    let dot=document.createElement("span");
+    dot.addEventListener("click",()=> moverSlide(i));
+    indicators.appendChild(dot);
+}
+indicators.children[0].classList.add("active");
+
+function moverSlide(i){
+    index=i;
+    slides.style.transform=`translateX(-${i*100}%)`;
+    actualizarIndicadores();
+}
+function actualizarIndicadores(){
+    for(let i=0;i<indicators.children.length;i++){
+        indicators.children[i].classList.remove("active");
+    }
+    indicators.children[index].classList.add("active");
+}
+
+/* Corazones */
+function corazones(c){
+for(let i=0;i<c;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+}
+
+/* Rosas cayendo */
+function rosas(c){
+for(let i=0;i<c;i++){
+let rose=document.createElement("div");
+rose.className="rose";
+rose.innerHTML="🌹";
+rose.style.left=Math.random()*90+"vw";
+rose.style.fontSize=(18+Math.random()*30)+"px";
+rose.style.animationDuration=(8+Math.random()*5)+"s";
+document.body.appendChild(rose);
+setTimeout(()=>rose.remove(),13000);
+}
+}
+
+/* Botón sí */
+function aceptar(){
+corazones(40);
+rosas(25);
+
+setTimeout(()=>{
+document.getElementById("final").style.display="flex";
+corazones(80);
+rosas(50);
+
+setInterval(()=>{
+rosas(5);
+},800);
+
+},2000);
+}
+
+/* Botón no escapa */
+function escapar(){
+let btn=document.getElementById("no");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+}
+
+/* Estrellas */
+for(let i=0;i<100;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.animationDuration=(1+Math.random()*3)+"s";
+document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
